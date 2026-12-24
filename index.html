@@ -444,6 +444,12 @@ async function buildState(key){
     col[n * 3]     = clamp01((list[o + 2] / 255 * gain + 0.006) * rim);
     col[n * 3 + 1] = clamp01((list[o + 3] / 255 * gain + 0.006) * rim);
     col[n * 3 + 2] = clamp01((list[o + 4] / 255 * gain + 0.008) * rim);
+    if (!isFace){
+      // 颗粒变细以后整体会显淡，把中间调压一点、高光抬一点，让画面重新“实”起来
+      col[n * 3]     = clamp01(Math.pow(col[n * 3],     1.12) * 1.06);
+      col[n * 3 + 1] = clamp01(Math.pow(col[n * 3 + 1], 1.12) * 1.06);
+      col[n * 3 + 2] = clamp01(Math.pow(col[n * 3 + 2], 1.12) * 1.06);
+    }
     if (isFace){
       // 头像高光压一压，鼻梁那块别烧成一片白
       col[n * 3] = knee(col[n * 3]);
